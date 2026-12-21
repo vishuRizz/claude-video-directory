@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const [,, t, out, html='film.html'] = process.argv;
+const br = await puppeteer.launch({executablePath:CHROME, headless:true, args:['--font-render-hinting=none','--allow-file-access-from-files']});
+const pg = await br.newPage(); await pg.setViewport({width:1080,height:1920});
+pg.on('pageerror',e=>console.log('ERR',e.message));
+await pg.goto('file://'+process.cwd()+'/'+html); await pg.evaluate(()=>window.fontsReady.then(()=>document.fonts.ready));
+await pg.evaluate(()=>Promise.all([...document.images].map(i=>i.complete||new Promise(r=>i.onload=r))));
+await pg.evaluate(t=>renderAt(t), +t);
+await pg.screenshot({path:out,type:'jpeg',quality:95}); await br.close();
