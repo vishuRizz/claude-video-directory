@@ -1,0 +1,1 @@
+{ "name": "claude-video-directory", "version": "0.1.0", "description": "Pick a motion-graphics video template and have Claude render it for your company.", "skills": "./skills" }

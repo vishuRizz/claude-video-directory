@@ -1,37 +1,39 @@
 # claude-video-directory
 
-Code-built motion-graphics videos (HTML canvas, rendered frame-by-frame with puppeteer-core + Chrome, encoded with ffmpeg).
-Each template is a working project. To make a video for a new company: copy the closest template, swap the brand content, render.
+A library of motion-graphics video templates that Claude can turn into a branded video for any company.
+Install it as a Claude plugin/skill, say "make a launch video for my company", pick a template, answer a few questions, get an MP4.
 
-| Template (`templates/`) | Format | Made for | Finished video (`videos/`) |
+## Layout
+```
+.claude-plugin/plugin.json      plugin manifest
+skills/make-brand-video/        the skill Claude follows (SKILL.md)
+templates/<id>[/<brand>]/       one runnable project per template + template.json
+scripts/make-video.sh           render any template (4 parallel workers -> ffmpeg -> mp4)
+scripts/render.mjs              frame renderer (puppeteer-core + Chrome)
+scripts/release.sh              builds dist/ = the sellable bundle (see below)
+internal/                       OWNER ONLY: reference videos, demo renders with licensed music. Never shipped.
+```
+
+## Templates
+| id | Format | Length | Status |
 |---|---|---|---|
-| `phone-chat-launch-16x9/<brand>` | 16:9, ~34 s | Goorderly, ScaleWithTech, Entropia City, Experience My India | yes |
-| `launch-reel-9x16-goorderly` | 9:16 reel | Goorderly | yes |
-| `entropia-reels-9x16` | 9:16, 3 variants (plain, premium, story) | Entropia City | yes |
-| `one-take-square-1x1` | 1:1 one-take | Goorderly | yes |
-| `result-reel-9x16-clat` | 9:16, 30 s result/achievement reel (v1, v2) | Achintya Gupta, AIR 2 CLAT 2027 | yes |
-| `hook-numbers-reel-9x16` | 9:16, 20 s and 31 s, drops-fill-the-zero hook + numbers | Goorderly | yes |
-| `personal-intro-silhouette-16x9` | 16:9, 11 s intro (silhouette, eye, word cycle) | MotionWithScale | yes |
+| phone-chat-launch-16x9 (4 example brands) | 16:9 | 33.7 s | sellable |
+| launch-reel-9x16 | 9:16 | 16.6 s | sellable |
+| story-reels-9x16 (3 variants) | 9:16 | 16-18 s | review: check `assets/` |
+| one-take-square-1x1 | 1:1, 60 fps | 30 s | review: food imagery licence |
+| hook-numbers-reel-9x16 | 9:16 | 31 s | review: food imagery licence |
+| personal-intro-silhouette-16x9 | 16:9 | 11 s | review: replace silhouette in `assets/guy` |
+| result-reel-9x16 | 9:16 | 30 s | NOT sellable: contains a real student's photos; needs placeholder art |
 
-`references/` holds the reference videos and spec pages the templates were modelled on.
+`template.json → sellable` is `true`, `"review"` or `false`. `scripts/release.sh` ships only `true` (add `INCLUDE_REVIEW=1` once the notes are resolved).
 
-## Render
-```
-npm i puppeteer-core            # in the template folder (node_modules is not committed)
-node render.mjs film.html frames 0 <lastFrame> 30     # args differ slightly per template, see its render/still scripts
-node still.mjs film.html 1.5 3.0                      # preview single frames
-ffmpeg -framerate 30 -i frames/f%04d.jpg -i <audio> -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac out.mp4
-```
-Chrome path used: `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`.
+## Use
+Needs Node 18+, Chrome, ffmpeg. `npm i`, then `scripts/make-video.sh templates/<id> out.mp4 [music.mp3]`. Normally Claude does this via the skill.
 
-## Reusing for a new company
-Brand text, colours, logo, numbers and copy are written directly in each template's `film.js` / `shots.js` / `chat.js` (not yet split into a `brand.json`). See `SKILL.md`.
-
-## Not in this repo
-- Music: no licensed tracks or generated audio stems. `make_sfx*.py` / `make_mix*.py` rebuild the sound effects and mix; bring your own music file.
-- `node_modules`, rendered frames.
-
-## Licensing notes
-- The finished videos in `videos/` may contain commercial music (e.g. The Weeknd instrumental, a sped-up "supervillain" track) and the MotionWithScale video uses a reference video's audio. Keep this repo **private**; get licences before publishing any of them.
-- `references/` contains other people's videos and audio, kept for study only. The silhouette in `personal-intro-silhouette-16x9/assets/guy` was cut from a reference video of a real person.
-- Copy such as "10+ customers", "22%", `scalewith.tech`, and "Creative motion for startups" was supplied or invented for the original brands; replace it.
+## Before selling
+1. Never sell this repo directly. Run `scripts/release.sh` and publish `dist/` (it excludes `internal/`, all mp4/audio).
+2. Resolve each "review" note, replace the result-reel photos, and replace `LICENSE-PRODUCT.md` with real terms.
+3. The git history of this repo still contains third-party videos and audio. Publish `dist/` as a fresh repo or archive, never this history.
+4. Make new demo videos with royalty-free music for the sales page. The ones in `internal/demos` use commercial tracks.
+5. Bundled: Inter font (SIL OFL), Fluent 3D emoji avatars (MIT, Microsoft; add their notice to the product).
+6. Brand copy is still edited in each template's JS by Claude (guided by `swap` in template.json), not yet a `brand.json`.

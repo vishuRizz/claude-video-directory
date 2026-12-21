@@ -1,0 +1,1 @@
+{"id":"hook-numbers-reel-9x16","name":"Hook + numbers reel 9:16","entry":"film.html","width":1080,"height":1920,"fps":30,"duration":31.2,"sellable":"review","variants":{"31s":["film.html",31.2]},"swap":["film.js: hook text, numbers, claims (use only real figures), domain","assets/logo.png, assets/food"],"note":"Uses 3D food imagery in assets/food; confirm its licence."}
