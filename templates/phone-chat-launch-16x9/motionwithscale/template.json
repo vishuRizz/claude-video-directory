@@ -1,0 +1,17 @@
+{
+ "id": "phone-chat-launch-16x9",
+ "name": "Phone-chat launch film",
+ "entry": "film.html",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "duration": 33.73,
+ "sellable": true,
+ "swap": [
+  "chat.js + shots.js: the story script (messages, scenes, word play, lock-screen text). Copy the closest brand folder and rewrite it; keep timings",
+  "assets/logo.* , assets/avatars",
+  "DOMAIN and colour constants at the top of shots.js"
+ ],
+ "mode": "script",
+ "note": "Script-driven. Built from localhost:3100 site copy; palette = site red #DF2421."
+}
