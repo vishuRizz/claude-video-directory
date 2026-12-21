@@ -1,0 +1,123 @@
+{
+ "name": "Goorderly",
+ "domain": "goorderly.in",
+ "currency": "₹",
+ "colors": {
+  "accent": "#FF4401",
+  "ink": "#0b0b0c",
+  "canvas": "#f5f2ec",
+  "dark": "#0d0d0e",
+  "muted": "#b9b4aa"
+ },
+ "foods": [
+  {
+   "image": "pizza",
+   "name": "Farmhouse Pizza",
+   "price": 329
+  },
+  {
+   "image": "burrito",
+   "name": "Paneer Burrito",
+   "price": 219
+  },
+  {
+   "image": "curry_rice",
+   "name": "Curry Rice Bowl",
+   "price": 189
+  },
+  {
+   "image": "doughnut",
+   "name": "Glazed Donut",
+   "price": 99
+  },
+  {
+   "image": "french_fries",
+   "name": "Peri Peri Fries",
+   "price": 129
+  },
+  {
+   "image": "green_salad",
+   "name": "Green Salad",
+   "price": 179
+  },
+  {
+   "image": "hamburger",
+   "name": "Smash Burger",
+   "price": 199
+  },
+  {
+   "image": "hot_beverage",
+   "name": "Masala Chai",
+   "price": 49
+  },
+  {
+   "image": "pancakes",
+   "name": "Pancake Stack",
+   "price": 159
+  },
+  {
+   "image": "bubble_tea",
+   "name": "Bubble Tea",
+   "price": 149
+  },
+  {
+   "image": "shortcake",
+   "name": "Strawberry Shortcake",
+   "price": 139
+  },
+  {
+   "image": "steaming_bowl",
+   "name": "Hakka Noodles",
+   "price": 169
+  },
+  {
+   "image": "stuffed_flatbread",
+   "name": "Stuffed Paratha",
+   "price": 119
+  },
+  {
+   "image": "sushi",
+   "name": "Sushi Roll",
+   "price": 349
+  },
+  {
+   "image": "taco",
+   "name": "Paneer Taco",
+   "price": 149
+  }
+ ],
+ "text": {
+  "hook": "10+",
+  "hookSub": "restaurants taking orders direct",
+  "intro": "Hi, we're",
+  "claim": [
+   "Direct orders",
+   "for restaurants"
+  ],
+  "power": [
+   "We power",
+   "direct ordering"
+  ],
+  "givesYou": "gives you",
+  "stack": [
+   "your menu",
+   "your orders",
+   "your customers",
+   "your margin",
+   "your brand"
+  ],
+  "unitOne": "restaurant",
+  "unitMany": "restaurants",
+  "stat": {
+   "count": 10,
+   "percent": 22
+  },
+  "percentOf": "of customers",
+  "moved": [
+   "moved from commission channels",
+   "back to direct"
+  ],
+  "subline": "Website · Kiosk · Direct orders",
+  "cta": "Book a free demo"
+ }
+}

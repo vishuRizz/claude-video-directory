@@ -1,0 +1,30 @@
+{
+  "colors": { "accent": "#FF4401", "ink": "#0b0b0b", "secondary": "#2397F9" },
+  "text": {
+    "kicker": "YOUR ORDERS THIS MONTH",
+    "kickerSub": "through Swiggy & Zomato",
+    "cut": "\u221225%",
+    "cutCaption": "commission, on every order",
+    "lost": "\u20B925,000",
+    "handed1": "handed over",
+    "handed2": "every month.",
+    "question": ["What if", "they ordered", "from you?"],
+    "slides": [
+      { "word": "KIOSK.", "icon": "kiosk", "caption": "Guests order themselves" },
+      { "word": "WEBSITE.", "icon": "web", "caption": "Your own ordering site" },
+      { "word": "APP.", "icon": "app", "caption": "Your own customer app" },
+      { "word": "CONSOLE.", "icon": "console", "caption": "Orders, menu and data. One place." }
+    ],
+    "own": ["YOU", "OWN", "IT."],
+    "one": "ONE",
+    "system": "SYSTEM.",
+    "listLine": "kiosk \u00b7 website \u00b7 app \u00b7 console",
+    "startValue": 25,
+    "unit": "%",
+    "zeroCaption": "commission on every direct order",
+    "keep": "Keep every rupee.",
+    "brand": "GoOrderly",
+    "cta": "Book a free demo",
+    "domain": "goorderly.in"
+  }
+}

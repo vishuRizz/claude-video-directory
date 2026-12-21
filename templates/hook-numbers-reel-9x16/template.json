@@ -1,1 +1,50 @@
-{"id":"hook-numbers-reel-9x16","name":"Hook + numbers reel 9:16","entry":"film.html","width":1080,"height":1920,"fps":30,"duration":31.2,"sellable":"review","variants":{"31s":["film.html",31.2]},"swap":["film.js: hook text, numbers, claims (use only real figures), domain","assets/logo.png, assets/food"],"note":"Uses 3D food imagery in assets/food; confirm its licence."}
+{
+ "id": "hook-numbers-reel-9x16",
+ "name": "Hook + numbers reel 9:16",
+ "entry": "film.html",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 31.2,
+ "sellable": true,
+ "variants": {
+  "31s": [
+   "film.html",
+   31.2
+  ]
+ },
+ "swap": [
+  "brand.json",
+  "assets/logo.png"
+ ],
+ "note": "Food images are Microsoft Fluent Emoji (MIT): keep assets/food/LICENSE in the product.",
+ "brand": true,
+ "required": [
+  "name",
+  "domain",
+  "currency",
+  "colors.accent",
+  "colors.ink",
+  "colors.canvas",
+  "colors.dark",
+  "colors.muted",
+  "foods",
+  "text.hook",
+  "text.intro",
+  "text.claim",
+  "text.power",
+  "text.stack",
+  "text.stat.count",
+  "text.stat.percent",
+  "text.moved",
+  "text.cta"
+ ],
+ "fixed": [
+  "text.hook must contain a '0': the drops fall into that zero",
+  "text.stack needs exactly 5 items; text.claim, power, moved need 2",
+  "text.stat.count must be 10 or more (the counter steps 1, 2, 5 ... then the real number)",
+  "stat.percent: use only a figure the brand can back up",
+  "foods[].image = filename (without _3d.png) in assets/food; 15 items"
+ ],
+ "mode": "brand.json"
+}

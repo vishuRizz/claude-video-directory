@@ -1,1 +1,38 @@
-{"id":"launch-reel-9x16","name":"Launch reel 9:16","entry":"reel.html","width":1080,"height":1920,"fps":30,"duration":16.6,"sellable":true,"swap":["reel.js: copy, colours, domain","assets/logo.png"]}
+{
+ "id": "launch-reel-9x16",
+ "name": "Launch reel 9:16",
+ "entry": "reel.html",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 16.6,
+ "sellable": true,
+ "swap": [
+  "brand.json",
+  "assets/logo.png"
+ ],
+ "brand": true,
+ "required": [
+  "colors.accent",
+  "colors.ink",
+  "colors.secondary",
+  "text.kicker",
+  "text.cut",
+  "text.lost",
+  "text.question",
+  "text.slides",
+  "text.own",
+  "text.system",
+  "text.startValue",
+  "text.brand",
+  "text.cta",
+  "text.domain"
+ ],
+ "fixed": [
+  "Story: a cost the customer pays today (kicker, cut, lost) -> 'what if' -> four products (slides) -> own it -> number counts down to zero -> logo + CTA",
+  "slides[].icon must be one of: kiosk, web, app, console",
+  "Use only figures the brand can back up",
+  "Logo: replace assets/logo.png (square)"
+ ],
+ "mode": "brand.json"
+}

@@ -13,11 +13,15 @@ Read each `templates/**/template.json`. Show the user the list (name, format, le
 ## 2. Set up (once)
 Needs Node 18+, Google Chrome (or set `CHROME_PATH`), and ffmpeg. Run `npm i` at the repo root.
 
-## 3. Create the brand copy
-Copy the template folder to a working folder outside the repo. Edit the file(s) named in `template.json → swap` (copy, colours, domain, logo, images). Rules:
+## 3. Create the brand
+Copy the template folder to a working folder outside the repo. `template.json → mode` says how:
+- **`brand.json`** (intro, launch reel, hook reel): copy `brand.example.json` to `brand.json` and fill every field (`required` and `fixed` in template.json list the rules: word counts, "must contain a 0", icon names). Replace `assets/logo.png`. Do not edit the JS. `make-video.sh` validates the file and generates `brand.js`.
+- **`script`** (phone-chat films, story reels, one-take, result reel): the story is written in the JS. Copy the closest brand folder, rewrite the text/script named in `swap`, keep timings and structure.
+
+Always:
 - Never use another company's logo. Never invent statistics, testimonials or prices; mark illustrative text and ask.
-- Keep the same timing and structure unless the user asks; shorten or lengthen text to fit the existing animation.
-- Replace any placeholder imagery with the user's own or licensed assets.
+- Check the `note` field in template.json and follow it.
+- Replace placeholder imagery with the user's own or licensed assets.
 
 ## 4. Preview
 Use `node templates/<id>/still.mjs` where present, or `scripts/render.mjs` with a single frame, at key beats (start, mid, end, scene transitions). Fix overlaps, clipped text and black frames before a full render.

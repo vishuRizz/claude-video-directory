@@ -1,1 +1,30 @@
-{"id":"story-reels-9x16","name":"Story reels 9:16 (3 variants)","entry":"reel.html","variants":{"plain":["reel.html",16.6],"premium":["reel2.html",18],"story":["reel3.html",18]},"width":1080,"height":1920,"fps":30,"duration":16.6,"sellable":"review","swap":["reel*.js: copy, colours, domain","assets/logo.png, assets/av, assets/ui"],"note":"Check assets/ for third-party imagery before release."}
+{
+ "id": "story-reels-9x16",
+ "name": "Story reels 9:16 (3 variants)",
+ "entry": "reel.html",
+ "variants": {
+  "plain": [
+   "reel.html",
+   16.6
+  ],
+  "premium": [
+   "reel2.html",
+   18
+  ],
+  "story": [
+   "reel3.html",
+   18
+  ]
+ },
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 16.6,
+ "sellable": "review",
+ "swap": [
+  "reel*.js: copy, colours, domain",
+  "assets/logo.png, assets/av, assets/ui"
+ ],
+ "note": "Check assets/ for third-party imagery before release. Script-driven: edit the copy/colour constants in the JS (no brand.json yet).",
+ "mode": "script"
+}

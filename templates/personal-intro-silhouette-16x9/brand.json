@@ -1,0 +1,12 @@
+{
+  "colors": { "dark": "#111111", "light": "#f6f5f2", "ink": "#111111", "accent": "#FF5F00", "grey": "#8c8c8c" },
+  "greeting": "Hello",
+  "lead": ["We", "\u2019re"],
+  "wordmark": ["Motion with ", "Scale"],
+  "leadWord": "Creative",
+  "words": ["Producer", "Director", "Designer", "Editor", "Partner"],
+  "credit": "by ScaleWithTech",
+  "tagline": "Creative motion for startups",
+  "creditLine": "by ScaleWithTech  \u00b7  scalewith.tech",
+  "logo": { "type": "mark" }
+}

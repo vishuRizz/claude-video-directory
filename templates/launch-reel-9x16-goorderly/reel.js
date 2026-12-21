@@ -1,5 +1,5 @@
 // GoOrderly "The 25% problem": 9:16 kinetic-type reel, 16.6 s @ 30 fps. renderAt(t) is a pure function of t.
-const ORANGE = '#FF4401', INK = '#0b0b0b', BLUE = '#2397F9';
+const B = window.BRAND, X = B.text, ORANGE = B.colors.accent, INK = B.colors.ink, BLUE = B.colors.secondary;
 const BEAT = 0.5525, B0 = 8.06, bt = k => B0 + BEAT * k;    // kick grid of the track (drop = beat 0)
 const fx = document.getElementById('fx'), bgEl = document.getElementById('bg'), panel = document.getElementById('panel'), flash = document.getElementById('flash');
 const pieces = {};
@@ -45,7 +45,7 @@ const HITS = [ // t, shake amplitude, flash colour, flash alpha
   [8.06, 26, '#fff', .55], [8.61, 26, '#fff', .45], [9.17, 26, '#fff', .45], [9.72, 26, '#fff', .45], [10.28, 22, '#fff', .35], [10.83, 22, ORANGE, .35],
   [11.37, 20, '#fff', .4], [11.65, 14, null, 0], [11.93, 18, '#fff', .35], [13.03, 24, '#fff', .6], [13.59, 14, ORANGE, .3], [14.14, 10, null, 0]];
 // scene backgrounds: [start, colour, wipe ('up'|'down'|null)]
-const DARK = `radial-gradient(circle at 50% 108%, rgba(255,68,1,.28), rgba(255,68,1,0) 58%), #0b0b0b`;
+const RGB = ORANGE.slice(1).match(/../g).map(h => parseInt(h, 16)).join(','), DARK = `radial-gradient(circle at 50% 108%, rgba(${RGB},.28), rgba(${RGB},0) 58%), ${INK}`;
 const SCENES = [[0, DARK], [3.09, ORANGE, 'up'], [4.74, '#fff', 'down'], [7.467, '#000'], [bt(0), ORANGE], [bt(1), DARK], [bt(2), '#fff'], [bt(3), BLUE], [bt(4), DARK], [bt(6), ORANGE], [bt(8), DARK], [bt(10), '#fff']];
 const ICON = {
   kiosk: `<svg viewBox="0 0 100 100" width="62%" height="62%"><rect x="26" y="10" width="48" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="7"/><rect x="34" y="20" width="32" height="26" rx="3" fill="currentColor"/><rect x="38" y="54" width="24" height="6" rx="3" fill="currentColor"/><path d="M50 70v14M32 90h36" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>`,
@@ -77,25 +77,25 @@ function renderAt(t){
   if (t < 3.09) {
     const up = t < 1.98 ? easeOutExpo(seg(t, 0.33, 1.5)) : 1;
     const v = t < 1.98 ? 100000 * up : lerp(100000, 75000, easeInOutCubic(seg(t, 1.98, 2.62)));
-    txt('lab', letters('YOUR ORDERS THIS MONTH', t, 0.15, 0.7), 36, '#8e8e93', 600, '.2em'); put(pieces.lab, CX, 600);
+    txt('lab', letters(X.kicker, t, 0.15, 0.7), 36, '#8e8e93', 600, '.2em'); put(pieces.lab, CX, 600);
     const h = slam(t, 1.98, { from: 1.0 });
     txt('num', `\u20B9${fmtIN(v)}`, 190, '#fff', 700); put(pieces.num, CX, 800, { s: 1 + 0.04 * Math.exp(-(t - 1.98) * 6) * (t > 1.98 ? 1 : 0), blur: t < 1.5 ? 5 * (1 - up) : 0 });
-    txt('sub', letters('through Swiggy & Zomato', t, 1.1, 0.5), 52, '#8e8e93', 500); put(pieces.sub, CX, 940, { op: t < 3.0 ? 1 : 1 });
+    txt('sub', letters(X.kickerSub, t, 1.1, 0.5), 52, '#8e8e93', 500); put(pieces.sub, CX, 940, { op: t < 3.0 ? 1 : 1 });
     const s = slam(t, 1.98, { from: 1.7, amp: 0 });
-    if (s) { txt('pct', '\u221225%', 320, ORANGE, 800); put(pieces.pct, CX + s.dx, 1230 + s.dy, { s: s.s, op: s.op }); }
-    if (t >= 2.45) { txt('cap', letters('commission, on every order', t, 2.45, 0.5), 54, '#fff', 500); put(pieces.cap, CX, 1480); }
+    if (s) { txt('pct', X.cut, 320, ORANGE, 800); put(pieces.pct, CX + s.dx, 1230 + s.dy, { s: s.s, op: s.op }); }
+    if (t >= 2.45) { txt('cap', letters(X.cutCaption, t, 2.45, 0.5), 54, '#fff', 500); put(pieces.cap, CX, 1480); }
   }
   // ===== S2 (3.09 – 4.74): the cost =====
   if (t >= 3.09 && t < 4.74) {
     const s = slam(t, 3.35, { from: 1.55, amp: 0 });
-    if (s) { txt('gone', '\u20B925,000', 250, '#fff', 800); put(pieces.gone, CX + s.dx, 800 + s.dy, { s: s.s, op: s.op }); }
-    txt('h1', letters('handed over', t, 3.64, 0.35), 120, INK, 700); put(pieces.h1, CX, 1010);
-    txt('h2', letters('every month.', t, 4.18, 0.4), 120, INK, 700); put(pieces.h2, CX, 1150);
+    if (s) { txt('gone', X.lost, 250, '#fff', 800); put(pieces.gone, CX + s.dx, 800 + s.dy, { s: s.s, op: s.op }); }
+    txt('h1', letters(X.handed1, t, 3.64, 0.35), 120, INK, 700); put(pieces.h1, CX, 1010);
+    txt('h2', letters(X.handed2, t, 4.18, 0.4), 120, INK, 700); put(pieces.h2, CX, 1150);
   }
   // ===== S3 (4.74 – 7.47): the question =====
   if (t >= 4.74 && t < 7.467) {
     const pulse = 1 + 0.025 * Math.exp(-Math.max(0, t - 6.95) * 8) * (t >= 6.95 ? 1 : 0);
-    const L = [['What if', 4.74, 720], ['they ordered', 5.29, 905], ['from you?', 5.84, 1090]];
+    const L = [[X.question[0], 4.74, 720], [X.question[1], 5.29, 905], [X.question[2], 5.84, 1090]];
     L.forEach(([line, t0, y], k) => {
       const f = fit(line, 700, 900, 150), last = k === 2;
       const w = W(line, `700 ${f}px "Inter Display"`), x0 = 90;
@@ -109,7 +109,7 @@ function renderAt(t){
     });
   }
   // ===== S4 (8.06 – 10.28): four slams =====
-  const SL = [['KIOSK.', 'kiosk', 'Guests order themselves', ORANGE, '#fff', '#fff', ORANGE], ['WEBSITE.', 'web', 'Your own ordering site', '#0b0b0b', '#fff', ORANGE, '#fff'], ['APP.', 'app', 'Your own customer app', '#fff', INK, INK, '#fff'], ['CONSOLE.', 'console', 'Orders, menu and data. One place.', BLUE, '#fff', '#fff', BLUE]];
+  const SL = [[X.slides[0].word, X.slides[0].icon, X.slides[0].caption, ORANGE, '#fff', '#fff', ORANGE], [X.slides[1].word, X.slides[1].icon, X.slides[1].caption, '#0b0b0b', '#fff', ORANGE, '#fff'], [X.slides[2].word, X.slides[2].icon, X.slides[2].caption, '#fff', INK, INK, '#fff'], [X.slides[3].word, X.slides[3].icon, X.slides[3].caption, BLUE, '#fff', '#fff', BLUE]];
   SL.forEach(([word, ic, cap, bgc, fg, tbg, tfg], k) => {
     const t0 = bt(k), t1 = k < 3 ? bt(k + 1) : bt(4);
     if (t < t0 || t >= t1) return;
@@ -121,32 +121,32 @@ function renderAt(t){
   // ===== S5 (10.28 – 12.48): one system, you own it =====
   if (t >= bt(4) && t < bt(6)) {
     const a = slam(t, bt(4), { from: 1.5 }), b = slam(t, bt(5), { from: 1.5 });
-    if (a) { txt('one', 'ONE', 400, '#fff', 800); put(pieces.one, CX + a.dx, 780 + a.dy, { s: a.s, op: a.op }); }
-    if (b) { const f = fit('SYSTEM.', 800, 940, 300); txt('sys', 'SYSTEM.', f, ORANGE, 800); put(pieces.sys, CX + b.dx, 1090 + b.dy, { s: b.s, op: b.op }); }
-    if (t >= bt(5) + 0.15) { txt('five', letters('kiosk \u00B7 website \u00B7 app \u00B7 console', t, bt(5) + 0.15, 0.45), 44, '#8e8e93', 500, '.04em'); put(pieces.five, CX, 1330); }
+    if (a) { txt('one', X.one, 400, '#fff', 800); put(pieces.one, CX + a.dx, 780 + a.dy, { s: a.s, op: a.op }); }
+    if (b) { const f = fit(X.system, 800, 940, 300); txt('sys', X.system, f, ORANGE, 800); put(pieces.sys, CX + b.dx, 1090 + b.dy, { s: b.s, op: b.op }); }
+    if (t >= bt(5) + 0.15) { txt('five', letters(X.listLine, t, bt(5) + 0.15, 0.45), 44, '#8e8e93', 500, '.04em'); put(pieces.five, CX, 1330); }
   }
   if (t >= bt(6) && t < bt(8)) {
-    [['YOU', bt(6), 640, '#fff'], ['OWN', 11.65, 960, INK], ['IT.', 11.93, 1280, '#fff']].forEach(([w, t0, y, col], k) => {
+    [[X.own[0], bt(6), 640, '#fff'], [X.own[1], 11.65, 960, INK], [X.own[2], 11.93, 1280, '#fff']].forEach(([w, t0, y, col], k) => {
       const s = slam(t, t0, { from: 1.55 }); if (!s) return;
       txt('o' + k, w, 360, col, 800); put(pieces['o' + k], CX + s.dx, y + s.dy, { s: s.s, op: s.op });
     });
   }
   // ===== S6 (12.48 – 14.14): zero =====
   if (t >= bt(8) && t < bt(10)) {
-    const cd = easeInOutCubic(seg(t, bt(8), 13.0)), val = Math.round(25 * (1 - cd)), locked = t >= bt(9);
+    const cd = easeInOutCubic(seg(t, bt(8), 13.0)), val = Math.round(X.startValue * (1 - cd)), locked = t >= bt(9);
     const s = locked ? slam(t, bt(9), { from: 1.25 }) : { s: 1, dx: 0, dy: 0, op: 1 };
-    txt('big', `${val}%`, 620, locked ? '#fff' : ORANGE, 800); put(pieces.big, CX + s.dx, 870 + s.dy, { s: s.s, blur: locked ? 0 : 4 * cd });
-    txt('com', letters('commission on every direct order', t, bt(8) + 0.2, 0.6), 50, '#8e8e93', 500); put(pieces.com, CX, 1260);
-    if (t >= bt(10) - 0.55) { const k = slam(t, bt(10) - 0.55, { from: 1.3 }); txt('keep', 'Keep every rupee.', 92, ORANGE, 700); put(pieces.keep, CX, 1420 + k.dy, { s: k.s, op: k.op }); }
+    txt('big', `${val}${X.unit}`, 620, locked ? '#fff' : ORANGE, 800); put(pieces.big, CX + s.dx, 870 + s.dy, { s: s.s, blur: locked ? 0 : 4 * cd });
+    txt('com', letters(X.zeroCaption, t, bt(8) + 0.2, 0.6), 50, '#8e8e93', 500); put(pieces.com, CX, 1260);
+    if (t >= bt(10) - 0.55) { const k = slam(t, bt(10) - 0.55, { from: 1.3 }); txt('keep', X.keep, 92, ORANGE, 700); put(pieces.keep, CX, 1420 + k.dy, { s: k.s, op: k.op }); }
   }
   // ===== S7 (14.14 – end): end card =====
   if (t >= bt(10)) {
     const dt = t - bt(10);
     const lg = P('logo', `<img src="assets/logo.png" style="width:220px;height:220px;display:block">`); put(lg, CX, 700, { s: 0.3 + 0.7 * spring(dt, 1.2), rot: -25 * (1 - easeOutExpo(dt / 0.5)), op: Math.min(1, dt / 0.05) });
-    txt('brand', letters('GoOrderly', t, bt(10) + 0.2, 0.4), 170, INK, 800); put(pieces.brand, CX, 960);
-    if (t >= bt(11)) { const p = spring(t - bt(11), 1.1); const pill = P('pill', `<div style="width:800px;height:150px;border-radius:75px;background:${ORANGE};color:#fff;font:700 62px/150px 'Inter Display',Inter;letter-spacing:-.02em;text-align:center">Book a free demo</div>`); put(pill, CX, 1230 + 90 * (1 - p), { s: 0.9 + 0.1 * p, op: Math.min(1, (t - bt(11)) / 0.12) }); }
+    txt('brand', letters(X.brand, t, bt(10) + 0.2, 0.4), 170, INK, 800); put(pieces.brand, CX, 960);
+    if (t >= bt(11)) { const p = spring(t - bt(11), 1.1); const pill = P('pill', `<div style="width:800px;height:150px;border-radius:75px;background:${ORANGE};color:#fff;font:700 62px/150px 'Inter Display',Inter;letter-spacing:-.02em;text-align:center">${X.cta}</div>`); put(pill, CX, 1230 + 90 * (1 - p), { s: 0.9 + 0.1 * p, op: Math.min(1, (t - bt(11)) / 0.12) }); }
     if (t >= bt(12)) {
-      txt('dom', letters('goorderly.in', t, bt(12), 0.4), 76, INK, 600); put(pieces.dom, CX, 1470);
+      txt('dom', letters(X.domain, t, bt(12), 0.4), 76, INK, 600); put(pieces.dom, CX, 1470);
       const u = P('ul', `<div style="width:420px;height:5px;background:${ORANGE};border-radius:3px"></div>`); put(u, CX, 1522, { op: 1 }); u.firstChild.style.transformOrigin = '0 50%'; u.firstChild.style.transform = `scaleX(${easeOutExpo(seg(t, bt(12) + 0.25, bt(12) + 0.7))})`;
     }
   }

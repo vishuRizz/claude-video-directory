@@ -15,15 +15,18 @@ internal/                       OWNER ONLY: reference videos, demo renders with 
 ```
 
 ## Templates
-| id | Format | Length | Status |
-|---|---|---|---|
-| phone-chat-launch-16x9 (4 example brands) | 16:9 | 33.7 s | sellable |
-| launch-reel-9x16 | 9:16 | 16.6 s | sellable |
-| story-reels-9x16 (3 variants) | 9:16 | 16-18 s | review: check `assets/` |
-| one-take-square-1x1 | 1:1, 60 fps | 30 s | review: food imagery licence |
-| hook-numbers-reel-9x16 | 9:16 | 31 s | review: food imagery licence |
-| personal-intro-silhouette-16x9 | 16:9 | 11 s | review: replace silhouette in `assets/guy` |
-| result-reel-9x16 | 9:16 | 30 s | NOT sellable: contains a real student's photos; needs placeholder art |
+| id | Format | Length | Brand input | Status |
+|---|---|---|---|---|
+| personal-intro-silhouette-16x9 | 16:9 | 11 s | `brand.json` | review: replace silhouette in `assets/guy` |
+| launch-reel-9x16 | 9:16 | 16.6 s | `brand.json` | sellable |
+| hook-numbers-reel-9x16 | 9:16 | 31 s | `brand.json` | sellable (food art is MIT, keep its LICENSE) |
+| phone-chat-launch-16x9 (4 example brands) | 16:9 | 33.7 s | script (chat.js, shots.js) | sellable |
+| story-reels-9x16 (3 variants) | 9:16 | 16-18 s | script | review: check `assets/` |
+| one-take-square-1x1 | 1:1, 60 fps | 30 s | script | review |
+| result-reel-9x16 | 9:16 | 30 s | script | NOT sellable: real student's photos |
+
+`brand.json` templates: edit one file, nothing else. Each `brand.json` was checked by re-rendering the original brand and comparing it to the original video (differences were video-compression noise only), and by rendering a different brand.
+`script` templates: Claude copies the closest example brand and rewrites its story.
 
 `template.json → sellable` is `true`, `"review"` or `false`. `scripts/release.sh` ships only `true` (add `INCLUDE_REVIEW=1` once the notes are resolved).
 
@@ -36,4 +39,4 @@ Needs Node 18+, Chrome, ffmpeg. `npm i`, then `scripts/make-video.sh templates/<
 3. The git history of this repo still contains third-party videos and audio. Publish `dist/` as a fresh repo or archive, never this history.
 4. Make new demo videos with royalty-free music for the sales page. The ones in `internal/demos` use commercial tracks.
 5. Bundled: Inter font (SIL OFL), Fluent 3D emoji avatars (MIT, Microsoft; add their notice to the product).
-6. Brand copy is still edited in each template's JS by Claude (guided by `swap` in template.json), not yet a `brand.json`.
+6. Still to convert to `brand.json`: phone-chat (4 bespoke stories), story reels, one-take, result reel.

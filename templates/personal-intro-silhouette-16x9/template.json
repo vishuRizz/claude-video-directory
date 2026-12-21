@@ -1,1 +1,37 @@
-{"id":"personal-intro-silhouette-16x9","name":"Personal / brand intro 16:9","entry":"film.html","width":1920,"height":1080,"fps":30,"duration":11.1,"sellable":"review","swap":["film.js: name, role words, end-card wordmark and tagline, colours","assets/guy: silhouette PNGs of YOUR person (up.png, bow.png)"],"note":"assets/guy is cut from a real person in a third-party video: replace before release."}
+{
+ "id": "personal-intro-silhouette-16x9",
+ "name": "Personal / brand intro 16:9",
+ "entry": "film.html",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "duration": 11.1,
+ "sellable": "review",
+ "swap": [
+  "brand.json (all text, colours, logo)",
+  "assets/guy: silhouette PNGs (up.png, bow.png) of your person"
+ ],
+ "note": "assets/guy is cut from a real person in a third-party video: replace before release.",
+ "brand": true,
+ "required": [
+  "colors.dark",
+  "colors.light",
+  "colors.ink",
+  "colors.accent",
+  "colors.grey",
+  "greeting",
+  "lead",
+  "wordmark",
+  "leadWord",
+  "words",
+  "credit",
+  "tagline",
+  "creditLine"
+ ],
+ "fixed": [
+  "The word 'Your' (the eye is its 'o') and the 5-word cycle length are structural",
+  "greeting is drawn with a large first letter: keep it one short word",
+  "logo.type 'mark' draws the built-in .M mark; use {\"type\":\"image\",\"image\":\"assets/logo.png\"} for your own logo"
+ ],
+ "mode": "brand.json"
+}
