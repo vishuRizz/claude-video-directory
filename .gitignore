@@ -5,3 +5,4 @@ dist/
 brand.js
 *.bak
 .DS_Store
+templates/**/index.html

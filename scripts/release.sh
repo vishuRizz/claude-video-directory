@@ -9,5 +9,9 @@ for j in $(find templates -name template.json); do d=$(dirname $j)
   s=$(node -e "console.log(String(require('./$j').sellable))")
   if [ "$s" = true ] || { [ "$s" = review ] && [ "${INCLUDE_REVIEW:-}" = 1 ]; }; then mkdir -p "dist/$d"; cp -R "$d/." "dist/$d/"; echo "+ $d"; else echo "- $d ($s)"; fi
 done
+# HyperFrames compositions (index.html) for every shipped template
+for j in $(find dist/templates -name template.json); do d=$(dirname $j)
+  node scripts/make-hf.mjs "$d" >/dev/null && echo "  hyperframes: $d" || echo "  hyperframes FAILED: $d"
+done
 find dist -name '*.mp4' -o -name '*.mp3' -o -name '*.wav' -o -name node_modules | xargs rm -rf
 echo "dist/ ready"

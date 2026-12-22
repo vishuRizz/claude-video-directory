@@ -33,6 +33,9 @@ internal/                       OWNER ONLY: reference videos, demo renders with 
 ## Use
 Needs Node 18+, Chrome, ffmpeg. `npm i`, then `scripts/make-video.sh templates/<id> out.mp4 [music.mp3]`. Normally Claude does this via the skill.
 
+## HyperFrames compatibility
+Each template's `renderAt(t)` page can be wrapped as a HyperFrames composition with `node scripts/make-hf.mjs templates/<id>`, then rendered with `npx hyperframes render`. Status: the wrapper was checked against the original pages with a stubbed GSAP (pixel-identical frames for the intro, launch reel and hook reel). It has **not** yet been run through HyperFrames' own `lint`/`render`; do that before advertising compatibility.
+
 ## Before selling
 1. Never sell this repo directly. Run `scripts/release.sh` and publish `dist/` (it excludes `internal/`, all mp4/audio).
 2. Resolve each "review" note, replace the result-reel photos, and replace `LICENSE-PRODUCT.md` with real terms.

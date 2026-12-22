@@ -30,6 +30,15 @@ Use `node templates/<id>/still.mjs` where present, or `scripts/render.mjs` with 
 `scripts/make-video.sh <working-folder> out.mp4 [audio-file]`
 (`ENTRY=reel2.html DUR=18 scripts/make-video.sh ...` renders a variant listed in `template.json`.)
 
+## 5b. Render with HyperFrames (alternative)
+Every template also runs as a [HyperFrames](https://github.com/heygen-com/hyperframes) composition (Apache-2.0; needs Node 22.19+ and ffmpeg):
+```
+node scripts/apply-brand.mjs templates/<id>          # brand.json -> brand.js (brand.json templates only)
+node scripts/make-hf.mjs templates/<id> [--audio mix.wav]   # writes templates/<id>/index.html
+cd templates/<id> && npx hyperframes lint && npx hyperframes render --output out.mp4
+```
+The adapter registers a paused GSAP timeline at `window.__timelines.main` whose only tween drives `window.renderAt(t)`, so templates need no code changes. The composition loads GSAP from jsdelivr, so rendering needs network unless you vendor GSAP.
+
 ## 6. Audio
 Only use music the user owns or has licensed. The `make_sfx*.py`/`make_mix*.py` files in a template rebuild its sound-effect cues; run them with the user's music file.
 
