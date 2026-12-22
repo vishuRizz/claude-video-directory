@@ -37,7 +37,7 @@ node scripts/apply-brand.mjs templates/<id>          # brand.json -> brand.js (b
 node scripts/make-hf.mjs templates/<id> [--audio mix.wav]   # writes templates/<id>/index.html
 cd templates/<id> && npx hyperframes lint && npx hyperframes render --output out.mp4
 ```
-The adapter registers a paused GSAP timeline at `window.__timelines.main` whose only tween drives `window.renderAt(t)`, so templates need no code changes. The composition loads GSAP from jsdelivr, so rendering needs network unless you vendor GSAP.
+The adapter registers a paused GSAP timeline at `window.__timelines.main` whose only tween drives `window.renderAt(t)`, so templates need no code changes. The composition loads GSAP from jsdelivr, so rendering needs network unless you vendor GSAP. Use `lint` and `render`; ignore `check` overlap warnings on kinetic-type scenes (intentional). HyperFrames refuses to render with under 1 GB of free disk.
 
 ## 6. Audio
 Only use music the user owns or has licensed. The `make_sfx*.py`/`make_mix*.py` files in a template rebuild its sound-effect cues; run them with the user's music file.

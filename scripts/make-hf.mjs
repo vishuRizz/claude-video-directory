@@ -28,7 +28,8 @@ if (!bodyOpen) throw new Error(`${entry}: no <body>`);
 const bodyStart = bodyOpen.index + bodyOpen[0].length;
 const bodyEnd = html.lastIndexOf('</body>');
 const before = html.slice(0, bodyStart);
-const inner = html.slice(bodyStart, bodyEnd);
+// our canvases are intentional full-bleed art: tell HyperFrames' layout check so
+const inner = html.slice(bodyStart, bodyEnd).replace(/<canvas(?![^>]*data-layout-allow-overflow)/g, '<canvas data-layout-allow-overflow');
 
 const GSAP = 'https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js';
 const head = before.replace('</head>', `<script src="${GSAP}"></script>\n</head>`);

@@ -34,7 +34,15 @@ internal/                       OWNER ONLY: reference videos, demo renders with 
 Needs Node 18+, Chrome, ffmpeg. `npm i`, then `scripts/make-video.sh templates/<id> out.mp4 [music.mp3]`. Normally Claude does this via the skill.
 
 ## HyperFrames compatibility
-Each template's `renderAt(t)` page can be wrapped as a HyperFrames composition with `node scripts/make-hf.mjs templates/<id>`, then rendered with `npx hyperframes render`. Status: the wrapper was checked against the original pages with a stubbed GSAP (pixel-identical frames for the intro, launch reel and hook reel). It has **not** yet been run through HyperFrames' own `lint`/`render`; do that before advertising compatibility.
+Each template's `renderAt(t)` page can be wrapped as a [HyperFrames](https://github.com/heygen-com/hyperframes) composition with `node scripts/make-hf.mjs templates/<id>`, then rendered with `npx hyperframes render`.
+
+Verified (hyperframes 0.10.59, Node 24, GSAP 3.14.2 from jsdelivr): `hyperframes lint` reports 0 errors and 0 warnings, and `hyperframes render` produces the expected size, fps and duration for the personal intro, the launch reel, the hook reel and the MotionWithScale phone-chat launch film. Rendered frames match our own renderer to within video-compression noise (mean difference about 1-3 out of 255).
+
+Notes:
+- `hyperframes check` flags `content_overlap` / `text_occluded` on the kinetic-type scenes (letters slide under masks by design). These are false positives for our templates; `lint` and `render` are the checks that matter.
+- Renders need network for GSAP (CDN) unless you vendor it, Node 22.19+, ffmpeg, and at least 1 GB of free disk (HyperFrames refuses to render below that).
+- Audio is not part of the composition unless you pass `--audio file.wav` to `make-hf.mjs`.
+- Not tested: the entropia reels, one-take and CLAT templates (same adapter, but not rendered yet).
 
 ## Before selling
 1. Never sell this repo directly. Run `scripts/release.sh` and publish `dist/` (it excludes `internal/`, all mp4/audio).
