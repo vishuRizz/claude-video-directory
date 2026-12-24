@@ -11,6 +11,9 @@ templates/<id>[/<brand>]/       one runnable project per template + template.jso
 scripts/make-video.sh           render any template (4 parallel workers -> ffmpeg -> mp4)
 scripts/render.mjs              frame renderer (puppeteer-core + Chrome)
 scripts/release.sh              builds dist/ = the sellable bundle (see below)
+CLAUDE.md                       the playbook Claude follows (workflow, style rules, engine)
+SETUP.md                        one-time machine setup
+templates/voiceover-films/      the current house style: shared engine (lib/, tools/) + 5 voiceover films
 internal/                       OWNER ONLY: reference videos, demo renders with licensed music. Never shipped.
 ```
 
@@ -24,6 +27,7 @@ internal/                       OWNER ONLY: reference videos, demo renders with 
 | story-reels-9x16 (3 variants) | 9:16 | 16-18 s | script | review: check `assets/` |
 | one-take-square-1x1 | 1:1, 60 fps | 30 s | script | review |
 | result-reel-9x16 | 9:16 | 30 s | script | NOT sellable: real student's photos |
+| voiceover-films (5 films) | 16:9 and 9:16 | 20-39 s | script + voiceover | NOT sellable as-is: GoOrderly examples, Unsplash photos, names a competitor. The method to learn from. |
 
 `brand.json` templates: edit one file, nothing else. Each `brand.json` was checked by re-rendering the original brand and comparing it to the original video (differences were video-compression noise only), and by rendering a different brand.
 `script` templates: Claude copies the closest example brand and rewrites its story.

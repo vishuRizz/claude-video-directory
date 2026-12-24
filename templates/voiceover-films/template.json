@@ -1,0 +1,15 @@
+{
+ "id": "voiceover-films",
+ "name": "Voiceover films (3D devices, real photos, word-synced)",
+ "mode": "script",
+ "sellable": false,
+ "note": "Working examples of the house style, built for GoOrderly. Not for sale as-is: GoOrderly copy and logo, Unsplash photos (licence does not allow reselling them unchanged), and compare-16x9 names a real competitor and its prices. Use them to learn the method and as starting points; replace copy, logo and photos for any other brand.",
+ "films": [
+  {"folder": "compare-16x9",   "width": 1920, "height": 1080, "fps": 30, "duration": 32.5, "about": "GoOrderly vs uEngage website explainer: photo mosaic, live fee chart, fee cards, 3D site/kiosk/phone, savings counter, bookend. Best example of photos + data + devices blended."},
+  {"folder": "direct-16x9",    "width": 1920, "height": 1080, "fps": 30, "duration": 39.0, "about": "GoOrderly 'Direct' film: 25% commission problem -> own your channel. Inter font, older engine (self-contained film.js)."},
+  {"folder": "ny-reel01-9x16", "width": 1080, "height": 1920, "fps": 30, "duration": 20.4, "about": "New Year reel 1, teaser: 'The Restaurant, Rebuilt.' Liked."},
+  {"folder": "ny-reel02-9x16", "width": 1080, "height": 1920, "fps": 30, "duration": 24.6, "about": "New Year reel 2: commission math, 3D devices. Liked."},
+  {"folder": "ny-reel03-9x16", "width": 1080, "height": 1920, "fps": 30, "duration": 27.6, "about": "New Year reel 3: customer memory, plaster card. The client did NOT like its flat-card look; kept as a counter-example."}
+ ],
+ "swap": ["film.js (story, copy, timings)", "SCRIPT.md", "audio.py (cue times)", "../shared-assets/logo.png", "assets/photos (compare-16x9)"]
+}

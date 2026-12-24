@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;font-weight:400;src:url(../shared-assets/fonts/Inter-Regular.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(../shared-assets/fonts/Inter-Medium.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../shared-assets/fonts/Inter-SemiBold.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../shared-assets/fonts/Inter-Bold.woff2)}
+@font-face{font-family:"Inter Display";font-weight:500;src:url(../shared-assets/fonts/InterDisplay-Medium.woff2)}
+@font-face{font-family:"Inter Display";font-weight:600;src:url(../shared-assets/fonts/InterDisplay-SemiBold.woff2)}
+@font-face{font-family:"Inter Display";font-weight:700;src:url(../shared-assets/fonts/InterDisplay-Bold.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="cv" width="1920" height="1080"></canvas>
+<script>
+const LOGO=new Image();LOGO.src='../shared-assets/logo.png';
+window.fontsReady=Promise.all([...['400','500','600','700'].map(w=>document.fonts.load(w+' 40px Inter')),...['500','600','700'].map(w=>document.fonts.load(w+' 40px "Inter Display"')),new Promise(r=>{LOGO.complete?r():LOGO.onload=r})]);
+</script>
+<script src="film.js"></script></body></html>

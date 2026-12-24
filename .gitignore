@@ -6,3 +6,9 @@ brand.js
 *.bak
 .DS_Store
 templates/**/index.html
+# voiceover-films: renders, audio, local tools
+templates/voiceover-films/vendor/
+templates/**/out/
+templates/**/*.wav
+templates/**/*.m4a
+templates/**/*.mp3
